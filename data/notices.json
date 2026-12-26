@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-25 12:02:50",
- "nextSync": "2026-12-25 20:00:00",
+ "generatedAt": "2026-12-26 12:01:23",
+ "nextSync": "2026-12-26 20:00:00",
  "items": [
   {
    "id": "https://jyt.ln.gov.cn/jyt/gk/zxtz/2026122510144051194/index.shtml",
@@ -13,9 +13,9 @@
    "cxcy": false,
    "tournament": false,
    "tags": [],
-   "isNew": true,
+   "isNew": false,
    "body": "关于公布省级职业教育对口升学专升本专业考核牵头院校的通知\n发布时间：2026年12月25日\n文章来源：\n各市教育局，省内各高职院校，各有关学校：\n为做好2027年职业教育对口升学专升本专业考核工作，进一步优化牵头院校布局，提升专业综合课和技能考核组织实施质量，经研究，确定省级职业教育对口升学专升本专业考核牵头院校名单（见附件），现予公布。\n专升本专业考核在省教育行政部门和省招考办监督指导下，由各省级职业教育对口升学专业考核牵头院校组织实施。省教育厅将建立牵头院校动态调整机制，对工作不力的牵头院校要求限期整改，直至撤销资格。请各市教育局、各有关学校及时将文件内容告知广大考生。\n附件：职业教育对口升学专升本专业考核牵头院校名单\n辽宁省教育厅\n2026年12月24日\n相关文档\n职业教育对口升学专升本专业考核牵头院校名单.pdf\n国家部委网站 中华人民共和国教育部政府门户网站\n辽宁省政府机构网站 辽宁省人民政府\n网站地图\n版权所有：辽宁省教育厅\n地址：辽宁省沈阳市皇姑区崇山东路46-1号\n邮编：110032   辽ICP备10200702号-3号\n信访咨询电话：024-86853225    政务公开电话：024-86896570\n温馨提示：显示器分辨率1440*900或以上，IE9.0或以上浏览器为最佳显示效果",
-   "bodyFrom": "live"
+   "bodyFrom": "cache"
   },
   {
    "id": "https://jyt.ln.gov.cn/jyt/jyzx/jyyw/2026122417220212637/index.shtml",
@@ -1837,7 +1837,7 @@
   "tournament": 81,
   "upln": 4,
   "dlu": 32,
-  "new": 1
+  "new": 0
  },
  "sources": [
   {
@@ -1869,7 +1869,7 @@
    "name": "辽宁省双创平台 · 竞赛大厅",
    "status": "stale",
    "count": 4,
-   "note": "沿用上次缓存（URLError: <urlopen error [Errno -2] Name or service not known>）"
+   "note": "沿用上次缓存（URLError: <urlopen error [Errno -3] Temporary failure in name resoluti）"
   },
   {
    "key": "dlu",
@@ -1884,7 +1884,7 @@
   "status": "unknown",
   "name": "辽宁省大学生创新创业管理共享平台",
   "url": "https://cxcy.upln.cn/",
-  "error": "<urlopen error [Errno -2] Name or service not known>"
+  "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
  },
  "officialLinks": [
   {
