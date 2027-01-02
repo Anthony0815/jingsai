@@ -29,6 +29,7 @@
     platformLink: document.getElementById("platformLink"),
     official: document.getElementById("officialLinks"),
     sources: document.getElementById("sourceList"),
+    staleBanner: document.getElementById("staleBanner"),
     syncHour: document.getElementById("syncHour"),
     footTime: document.getElementById("footTime"),
     mask: document.getElementById("drawerMask"),
@@ -231,6 +232,20 @@
     });
   }
 
+  function renderStaleBanner(sources) {
+    if (!el.staleBanner) return;
+    var stale = sources.filter(function (s) { return s.status === "stale"; });
+    if (!stale.length) {
+      el.staleBanner.hidden = true;
+      el.staleBanner.textContent = "";
+      return;
+    }
+    var names = stale.map(function (s) { return s.name + "（" + (s.count || 0) + " 条）"; }).join("、");
+    el.staleBanner.textContent = "有 " + stale.length + " 个来源本次没抓到新数据，显示的是上一次的内容：" + names +
+      "。点右上角「立即更新」可当场重试。";
+    el.staleBanner.hidden = false;
+  }
+
   function renderSide() {
     if (!state.data) return;
     el.official.innerHTML = (state.data.officialLinks || []).map(function (l) {
@@ -253,6 +268,8 @@
         '<span class="' + cls + '">' + label + "</span></li>";
     }).join("");
 
+    renderStaleBanner(state.data.sources || []);
+
     var p = state.data.platform || {};
     if (p.ok) {
       el.platform.textContent = "可访问";
@@ -268,7 +285,7 @@
       el.platform.title = p.error || "";
     }
 
-    if (state.data.syncHour != null) {
+    if (el.syncHour && state.data.syncHour != null) {
       el.syncHour.textContent = pad(state.data.syncHour) + ":00";
     }
   }

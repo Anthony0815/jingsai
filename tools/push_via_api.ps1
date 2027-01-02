@@ -22,7 +22,8 @@ function PostJson($url, $obj) {
 $files = Get-ChildItem $root -Recurse -File -Force | Where-Object {
   $rel = $_.FullName.Substring($root.Length + 1) -replace "\\", "/"
   $rel -notmatch "^\.git/" -and $rel -notmatch "^shots/" -and $rel -notmatch "__pycache__" -and $rel -notmatch "^logs/" -and
-    $rel -notmatch "^aliyun-fc/.*\.zip$" -and $rel -notmatch "\.zip$"
+    $rel -notmatch "^aliyun-fc/.*\.zip$" -and $rel -notmatch "\.zip$" -and
+    $rel -notmatch "\.tmpdir/" -and $rel -notmatch "(^|/)_" -and $rel -notmatch "\.tmp$"
 }
 
 $ref = Invoke-RestMethod "$api/git/ref/heads/main" -Headers $headers

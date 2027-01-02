@@ -141,3 +141,18 @@ python -m http.server 8000   # 打开 http://127.0.0.1:8000/
 部署步骤见 `D:\大肥鱼\aliyun-fc\部署说明.md`（控制台约 3 分钟：上传 zip、填 `index.handler`、
 配 `POCKETBAY_TOKEN` 环境变量、加定时触发器 `0 0 8 * * *` / Asia/Shanghai）。
 改完页面代码后运行 `python D:\大肥鱼\aliyun-fc\build_pkg.py` 重新打包再上传即可。
+
+## 十、本机守卫（自愈脚本）
+
+计划任务与开机补跑不再直接调用项目里的脚本，而是调用 `%LOCALAPPDATA%\LN-CXCY\guard.ps1`：
+
+- 每次运行先检查 `D:\大肥鱼\jingsai\scraper\scrape.py` 与 `每日同步并推送.ps1` 是否存在；
+- 只要项目目录被删或残缺，就从 GitHub 拉取 main 的整包 zipball 解压回 `D:\大肥鱼\jingsai`，再继续当次同步；
+- 守卫日志写在 `%LOCALAPPDATA%\LN-CXCY\guard.log`，不在项目目录内，所以删项目也不丢；
+- 令牌优先读环境变量 `GH_TOKEN`，其次 `git credential fill`，最后读 `%LOCALAPPDATA%\LN-CXCY\gh_token.txt`；
+- 同名互斥锁防止 08:00 任务与开机补跑同时跑。
+
+安装/重建守卫：`powershell -NoProfile -ExecutionPolicy Bypass -File tools\install_guard.ps1`
+（会覆盖 `%LOCALAPPDATA%\LN-CXCY\guard.ps1`、重写启动项 `开机补跑.vbs`、重注册两个每日任务）。
+
+页面侧新增：任一来源状态为「沿用缓存」时，状态栏下方会显示黄色提示条，列出这些来源与条数，并提示点「立即更新」重试。

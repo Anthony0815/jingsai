@@ -13,7 +13,7 @@
       <div class="logo">辽</div>
       <div class="brand-text">
         <h1>辽宁省创新创业大赛 <span>官方通知聚合</span></h1>
-        <p>省市教育厅与省级双创平台公开页面 · 每日 08:00 自动同步 · 标题与链接均保持官方原文</p>
+        <p>省市教育厅与省级双创平台公开页面 · 每日 08:00 与 20:00 自动同步 · 标题与链接均保持官方原文</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -47,6 +47,8 @@
       <strong id="platformState" class="state">检测中…</strong>
     </div>
   </section>
+
+  <div class="stale-banner" id="staleBanner" role="status" hidden></div>
 
   <div class="layout">
     <section class="main-col">
@@ -91,7 +93,7 @@
       </div>
       <div class="card hint">
         <h2>同步说明</h2>
-        <p>云端每天 <b id="syncHour">08:00</b> 自动抓取一次官方页面；点右上角「<b>立即更新</b>」可当场重新抓取，无需等待。</p>
+        <p>云端每天 <b>08:00</b> 与 <b>20:00</b> 自动抓取官方页面；点右上角「<b>立即更新</b>」可当场重新抓取，无需等待。</p>
         <p>抓取失败时该来源会保留上一次的内容并标记「沿用缓存」，不会出现编造条目。</p>
       </div>
     </aside>
