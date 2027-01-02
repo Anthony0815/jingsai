@@ -38,21 +38,7 @@ foreach ($f in $files) {
   $entries += @{ path = $rel; mode = "100644"; type = "blob"; sha = $blob.sha }
 }
 
-$baseEntries = @{}
-try {
-  $bt = Invoke-RestMethod "$api/git/trees/$($baseTree)?recursive=1" -Headers $headers
-  foreach ($e in $bt.tree) { if ($e.type -eq "blob") { $baseEntries[$e.path] = $e } }
-} catch { }
-$localPaths = @{}
-foreach ($e in $entries) { $localPaths[$e.path] = $true }
-foreach ($k in $baseEntries.Keys) {
-  if (-not $localPaths.ContainsKey($k)) {
-    $e = $baseEntries[$k]
-    $entries += @{ path = $k; mode = $e.mode; type = "blob"; sha = $e.sha }
-  }
-}
-
-$tree = PostJson "$api/git/trees" @{ base_tree = $baseTree; tree = $entries }
+$tree = PostJson "$api/git/trees" @{ tree = $entries }
 
 $d = Get-Content (Join-Path $root "data/notices.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $msg = "chore: 同步官方通知 " + $d.generatedAt
